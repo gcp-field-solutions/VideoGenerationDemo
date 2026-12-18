@@ -110,6 +110,16 @@ class PromptEnhancementError(RuntimeError):
     pass
 
 
+def _thinking_config(model: str) -> dict[str, Any]:
+    # 3.8 accepts LOW / MEDIUM / HIGH, not MINIMAL or the 2.5 token budget.
+    # https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash
+    if model == "gemini-3.8-flash":
+        return {"thinkingLevel": "LOW"}
+    if model.startswith("gemini-2.5-flash"):
+        return {"thinkingBudget": 0}
+    return {}
+
+
 def _generate_content_url() -> str:
     project = omni_client._project_id()
     location = settings.prompt_enhance_location or "global"
@@ -132,8 +142,9 @@ def _call_model_sync(system: str, user_text: str) -> str:
     }
     # Thinking tokens count against maxOutputTokens and truncated the rewrite
     # mid-sentence. This is a rewrite, not a reasoning task.
-    if "flash" in settings.prompt_enhance_model:
-        generation_config["thinkingConfig"] = {"thinkingBudget": 0}
+    thinking = _thinking_config(settings.prompt_enhance_model)
+    if thinking:
+        generation_config["thinkingConfig"] = thinking
 
     payload: dict[str, Any] = {
         "systemInstruction": {"parts": [{"text": system}]},
@@ -232,8 +243,9 @@ def _call_model_json_sync(system: str, user_text: str) -> Any:
         "responseMimeType": "application/json",
         "responseSchema": _SUGGESTION_SCHEMA,
     }
-    if "flash" in settings.prompt_enhance_model:
-        generation_config["thinkingConfig"] = {"thinkingBudget": 0}
+    thinking = _thinking_config(settings.prompt_enhance_model)
+    if thinking:
+        generation_config["thinkingConfig"] = thinking
 
     payload = {
         "systemInstruction": {"parts": [{"text": system}]},

@@ -98,3 +98,5 @@ PROJECT_ID=your-gcp-project BUCKET=your-gcs-bucket ./deploy/cloud-run.sh
 詳細は [learning_guide.md](./learning_guide.md) を参照。
 
 2026-12-18 確認：Omni 1.1 Preview の廃止日は 2027-01-28。プロンプト改善の既定値を `gemini-3.8-flash` に更新。既存デプロイで `PROMPT_ENHANCE_MODEL=gemini-2.5-flash` を設定している場合は環境変数も移行してください。未確認のカスタムモデルの公開段階は不明と表示します。
+
+3.8 のテキスト改善と構造化された次の操作提案には `thinkingLevel=LOW` を使用し、旧 2.5 の token budget は送信しません。

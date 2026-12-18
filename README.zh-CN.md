@@ -255,3 +255,5 @@ learning_guide.md        Omni 能力与提示词
 更完整的模型能力表、提示词模式、以及本 Demo 未覆盖的 API，见 [learning_guide.md](./learning_guide.md)。
 
 2026-12-18 核查：Omni 1.1 Preview 将于 2027-01-28 退役；提示词优化默认改为 `gemini-3.8-flash`。已有部署若覆盖 `PROMPT_ENHANCE_MODEL=gemini-2.5-flash`，需同步迁移该环境变量。自定义模型的发布阶段显示为未知，等待核实。
+
+3.8 的文本优化和结构化后续建议均使用 `thinkingLevel=LOW`，不发送旧 2.5 的 token budget。

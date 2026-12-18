@@ -126,3 +126,5 @@ Optional: `REGION`, `SERVICE`, `OMNI_MODEL`, `ALLOW_UNAUTHENTICATED=false`. The 
 See [learning_guide.md](./learning_guide.md) for the full task matrix.
 
 Lifecycle update (2026-12-18): Omni 1.1 Preview retires on 2027-01-28. Prompt enhancement now defaults to `gemini-3.8-flash`; deployments overriding `PROMPT_ENHANCE_MODEL=gemini-2.5-flash` must migrate that environment variable too. Custom model launch stage is unknown until verified.
+
+3.8 prompt adapters use `thinkingLevel=LOW` for both text rewrites and structured follow-up suggestions; the 2.5 token budget is not sent to 3.8.
