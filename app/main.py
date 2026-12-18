@@ -242,6 +242,11 @@ async def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get('/models', include_in_schema=False)
+def model_lifecycle_page():
+    return FileResponse(STATIC_DIR / 'model-lifecycle.html')
+
+
 @app.get("/docs")
 async def docs_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")

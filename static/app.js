@@ -1603,6 +1603,9 @@ async function loadExample() {
   }
 }
 function renderReference() {
+  const lifecycleLink = document.getElementById('modelLifecycleLink');
+  if (lifecycleLink) lifecycleLink.href = '/models?lang=' + (language === 'zh' ? 'zh-CN' : language);
+
   const root = $("referenceGrid");
   root.replaceChildren();
   for (const c of capabilities) {

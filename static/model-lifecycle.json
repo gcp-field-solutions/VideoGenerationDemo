@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-18",
+  "project": "VideoGenerationDemo",
+  "models": [
+    {
+      "id": "gemini-omni-1.2-flash",
+      "api": "Gemini platform · Interactions · ADC",
+      "stage": "GA",
+      "status": "active",
+      "retirement_date": "2027-11-05",
+      "retirement_kind": "not_before",
+      "replacement": null,
+      "notes": {
+        "zh-CN": "保留现有默认与能力：生成/编辑、续写、4K 放大。",
+        "en": "Existing default retained: generation/editing, extension and 4K upscaling.",
+        "ja": "既定モデルを維持：生成・編集、延長、4K アップスケール。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/model-versions",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/omni-1-2-flash"
+      ],
+      "integrated": true
+    },
+    {
+      "id": "gemini-omni-1.1-flash-preview",
+      "api": "Gemini platform · Interactions · ADC",
+      "stage": "Preview",
+      "status": "deprecated",
+      "retirement_date": "2027-01-28",
+      "retirement_kind": "fixed",
+      "replacement": "gemini-omni-1.2-flash",
+      "notes": {
+        "zh-CN": "保留旧作品来源识别；新任务推荐 1.2。",
+        "en": "Retained for identifying older work; choose 1.2 for new jobs.",
+        "ja": "旧作品のモデル識別を維持。新規タスクは 1.2 を推奨。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/omni-1-1-flash"
+      ],
+      "integrated": true
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "api": "Gemini platform · GenerateContent · ADC",
+      "stage": "GA",
+      "status": "active",
+      "retirement_date": "2027-09-02",
+      "retirement_kind": "not_before",
+      "replacement": null,
+      "notes": {
+        "zh-CN": "提示词优化的新默认。现有部署的环境变量优先，部署时也需迁移。",
+        "en": "New prompt-enhancement default. Existing environment overrides must also be migrated on deployment.",
+        "ja": "プロンプト改善の新しい既定値。デプロイ時は既存の環境変数も移行。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      ],
+      "integrated": true
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "api": "Gemini platform · GenerateContent · ADC",
+      "stage": "GA",
+      "status": "retired",
+      "retirement_date": "2026-10-20",
+      "retirement_kind": "fixed",
+      "replacement": "gemini-3.8-flash",
+      "notes": {
+        "zh-CN": "旧提示词优化默认已退役，修正配置和部署脚本。",
+        "en": "Retired prompt-enhancement default; configuration and deploy script updated.",
+        "ja": "旧プロンプト改善モデルは廃止済み。設定とデプロイスクリプトを更新。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      ],
+      "integrated": false
+    }
+  ],
+  "updates": [
+    {
+      "zh-CN": "视频主模型已是 Omni 1.2 GA，保留现有实现。",
+      "en": "The video model is already Omni 1.2 GA; existing implementation retained.",
+      "ja": "動画モデルは既に Omni 1.2 GA。既存実装を維持。"
+    },
+    {
+      "zh-CN": "标注 Omni 1.1 Preview 的 2027-01-28 退役日。",
+      "en": "Show Omni 1.1 Preview retirement on 2027-01-28.",
+      "ja": "Omni 1.1 Preview の廃止日 2027-01-28 を表示。"
+    },
+    {
+      "zh-CN": "修复仍引用已退役 2.5 Flash 的提示词优化默认值。",
+      "en": "Replace the retired 2.5 Flash default used for prompt enhancement.",
+      "ja": "プロンプト改善の廃止済み 2.5 Flash 既定値を更新。"
+    }
+  ]
+}

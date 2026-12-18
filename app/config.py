@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     omni_model: str = "gemini-omni-1.2-flash"
     # Env: PROMPT_ENHANCE / PROMPT_ENHANCE_MODEL / PROMPT_ENHANCE_LOCATION
     prompt_enhance: bool = True
-    prompt_enhance_model: str = "gemini-2.5-flash"
+    prompt_enhance_model: str = "gemini-3.8-flash"
     prompt_enhance_location: str = "global"
     prompt_enhance_timeout_sec: float = 90.0
     poll_interval_sec: float = 8.0

@@ -1,5 +1,9 @@
 # Omni Flash Video Lab
 
+Model status, GA/Preview, retirement dates and official sources: [lifecycle snapshot](docs/model-lifecycle.md). In the running Demo, open **Model status & retirement** (`/models`). Checked 2026-12-18.
+
+![Model lifecycle snapshot](docs/screenshots/model-lifecycle.en.jpg)
+
 [English](./README.md) · [日本語](./README.ja.md) · [中文](./README.zh-CN.md)
 
 Local / Cloud Run lab for **Gemini Omni Flash**. The default model is GA **Omni 1.2 Flash** (`gemini-omni-1.2-flash`). The UI can switch to **1.1 Flash Preview** (`gemini-omni-1.1-flash-preview`) or accept a custom model id. Write a shot list, attach reference images or videos, and call the Google Cloud **Agent Platform Interactions API** for generate, multi-turn edit, extend, and upscale.
@@ -120,3 +124,5 @@ Optional: `REGION`, `SERVICE`, `OMNI_MODEL`, `ALLOW_UNAUTHENTICATED=false`. The 
 - Stock / CMAF **fragmented MP4** inputs (`iso5` + `moof`, `mvhd.duration=0`) are remuxed to progressive faststart (same duration) so the container is readable; meta may show `source_remuxed: true`.
 
 See [learning_guide.md](./learning_guide.md) for the full task matrix.
+
+Lifecycle update (2026-12-18): Omni 1.1 Preview retires on 2027-01-28. Prompt enhancement now defaults to `gemini-3.8-flash`; deployments overriding `PROMPT_ENHANCE_MODEL=gemini-2.5-flash` must migrate that environment variable too. Custom model launch stage is unknown until verified.

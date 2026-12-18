@@ -1,5 +1,9 @@
 # Omni Flash Video Lab
 
+模型 GA/Preview 状态、官方退役日期与迁移建议：[生命周期核查表](docs/model-lifecycle.md)。运行中的 Demo 可打开“模型状态与下架”(`/models?lang=zh-CN`)。核查日期：2026-12-18。
+
+![模型生命周期页面](docs/screenshots/model-lifecycle.zh-CN.jpg)
+
 [English](./README.md) · [日本語](./README.ja.md) · [中文](./README.zh-CN.md)
 
 基于 **Gemini Omni Flash** 的本地 / Cloud Run 视频实验台。默认模型是正式版 **Omni 1.2 Flash**（`gemini-omni-1.2-flash`），页面里仍可切回 **1.1 Flash Preview**（`gemini-omni-1.1-flash-preview`），也可以手填其他模型 ID。网页里写分镜、挂参考图或参考视频，调用 Google Cloud **Agent Platform Interactions API** 完成生成、多轮编辑、续写和放大。
@@ -148,7 +152,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 | `VIDEO_PLAYBACK` | `gcs_signed`（默认）或 `local` |
 | `GCS_SIGNING_SERVICE_ACCOUNT` | Cloud Run 上签 URL 用的运行时服务账号 |
 | `PROMPT_ENHANCE` | 是否写动作补丁 / 续写润色 / 建议气泡 |
-| `PROMPT_ENHANCE_MODEL` | 默认 `gemini-2.5-flash` |
+| `PROMPT_ENHANCE_MODEL` | 默认 `gemini-3.8-flash` |
 | `PROMPT_ENHANCE_LOCATION` | 默认 `global` |
 | `HTTP_PROXY` / `HTTPS_PROXY` | 仅本地；Cloud Run 会剥离 |
 | `GOOGLE_API_TRUST_ENV` | 本地走系统代理时设 `true` |
@@ -249,3 +253,5 @@ learning_guide.md        Omni 能力与提示词
 - 素材站常见的 **fragmented / CMAF MP4**（`iso5` + `moof`，`mvhd` 时长为 0）会 remux 成 progressive（片长不变），meta 可见 `source_remuxed: true`。
 
 更完整的模型能力表、提示词模式、以及本 Demo 未覆盖的 API，见 [learning_guide.md](./learning_guide.md)。
+
+2026-12-18 核查：Omni 1.1 Preview 将于 2027-01-28 退役；提示词优化默认改为 `gemini-3.8-flash`。已有部署若覆盖 `PROMPT_ENHANCE_MODEL=gemini-2.5-flash`，需同步迁移该环境变量。自定义模型的发布阶段显示为未知，等待核实。

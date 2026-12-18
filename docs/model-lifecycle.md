@@ -1,0 +1,22 @@
+# Model lifecycle / 模型生命周期 / モデルのライフサイクル
+
+核查 / Checked: **2026-12-18**. [Demo 页面 / Open page](/models).
+
+GA/Preview describes launch stage, independently of deprecation. “Not before” is a lower bound, not a promised shutdown date. “Unannounced” means no official date was found, never “will not retire”. Cloud and Developer API lifecycles differ. This is a dated documentation snapshot, not a live availability probe.
+
+GA/Preview 与弃用状态分开记录；“不早于”并非确定关停日；“未公布”不等于永不下架。Cloud 与 Developer API 分开核对。此表是有日期的文档快照，不代表账号实测。
+
+| Model | API | Stage | Status | Retirement | Replacement | Integrated | Notes / 官方依据 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gemini-omni-1.2-flash` | Gemini platform · Interactions · ADC | GA | active | ≥ 2027-11-05 | — | Yes | 保留现有默认与能力：生成/编辑、续写、4K 放大。 / Existing default retained: generation/editing, extension and 4K upscaling. / 既定モデルを維持：生成・編集、延長、4K アップスケール。 [Source 1](https://docs.cloud.google.com/gemini/platform/models/model-versions) [Source 2](https://docs.cloud.google.com/gemini/platform/models/gemini/omni-1-2-flash) |
+| `gemini-omni-1.1-flash-preview` | Gemini platform · Interactions · ADC | Preview | deprecated | 2027-01-28 | gemini-omni-1.2-flash | Yes | 保留旧作品来源识别；新任务推荐 1.2。 / Retained for identifying older work; choose 1.2 for new jobs. / 旧作品のモデル識別を維持。新規タスクは 1.2 を推奨。 [Source 1](https://docs.cloud.google.com/gemini/platform/models/gemini/omni-1-1-flash) |
+| `gemini-3.8-flash` | Gemini platform · GenerateContent · ADC | GA | active | ≥ 2027-09-02 | — | Yes | 提示词优化的新默认。现有部署的环境变量优先，部署时也需迁移。 / New prompt-enhancement default. Existing environment overrides must also be migrated on deployment. / プロンプト改善の新しい既定値。デプロイ時は既存の環境変数も移行。 [Source 1](https://docs.cloud.google.com/gemini/platform/models/model-versions) |
+| `gemini-2.5-flash` | Gemini platform · GenerateContent · ADC | GA | retired | 2026-10-20 | gemini-3.8-flash | Reference only | 旧提示词优化默认已退役，修正配置和部署脚本。 / Retired prompt-enhancement default; configuration and deploy script updated. / 旧プロンプト改善モデルは廃止済み。設定とデプロイスクリプトを更新。 [Source 1](https://docs.cloud.google.com/gemini/platform/models/model-versions) |
+
+## 本轮更新 / Updates
+
+- 视频主模型已是 Omni 1.2 GA，保留现有实现。 / The video model is already Omni 1.2 GA; existing implementation retained. / 動画モデルは既に Omni 1.2 GA。既存実装を維持。
+- 标注 Omni 1.1 Preview 的 2027-01-28 退役日。 / Show Omni 1.1 Preview retirement on 2027-01-28. / Omni 1.1 Preview の廃止日 2027-01-28 を表示。
+- 修复仍引用已退役 2.5 Flash 的提示词优化默认值。 / Replace the retired 2.5 Flash default used for prompt enhancement. / プロンプト改善の廃止済み 2.5 Flash 既定値を更新。
+
+数据真源 / Source of truth: `static/model-lifecycle.json`; schema: `docs/model-lifecycle.schema.json`. Update JSON, this document and affected model labels together after checking official sources.

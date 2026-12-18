@@ -128,7 +128,7 @@ def resolve_model(requested: str | None) -> tuple[str, ModelProfile, bool]:
     assumed = ModelProfile(
         id=raw,
         label=raw,
-        stage=template.stage,
+        stage="Unknown",
         generate_min=template.generate_min,
         generate_max=template.generate_max,
         frames_max=template.frames_max,
