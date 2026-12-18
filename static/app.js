@@ -909,7 +909,7 @@ function renderPreview(job) {
   $("exportJob").href = `/api/jobs/${job.id}/export`;
   const actions = $("nextActions");
   actions.replaceChildren();
-  if (job.status === "completed" && job.video_uri) {
+  if (job.status === "completed" && job.video_uri && job.meta?.provider !== "veo") {
     for (const id of ["continue", "edit", "extend", "upscale"]) {
       const c = capabilities.find((c) => c.id === id);
       const b = button(t(c.label), () => useWork(job, id), "");
@@ -937,7 +937,9 @@ function renderPreview(job) {
       actions.append(b);
     }
   }
-  if (job.request && Object.keys(job.request).length)
+  if (job.meta?.provider === "veo")
+    actions.append(button(t("veoStudio"), () => window.open(`/veo?job=${encodeURIComponent(job.id)}`, "_blank", "noopener"), ""));
+  if (job.meta?.provider !== "veo" && job.request && Object.keys(job.request).length)
     actions.append(
       button(t("restoreSettings"), () => restoreSettings(job), ""),
     );

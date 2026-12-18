@@ -237,6 +237,14 @@ class GenerateRequest(BaseModel):
     reuse_job_id: str | None = None
 
 
+from app.veo import router as veo_router
+app.include_router(veo_router)
+
+@app.get("/veo")
+def veo_page():
+    return FileResponse(STATIC_DIR / "veo.html")
+
+
 @app.get("/")
 async def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
@@ -693,6 +701,9 @@ async def get_job(job_id: str) -> dict:
     job = await job_store.get(job_id)
     if not job:
         raise HTTPException(404, "Job not found")
+    if job.meta.get("provider") == "veo":
+        from app.veo import refresh
+        await refresh(job)
     if job_store.repository:
         library, _ = await asyncio.to_thread(job_store.repository.read, f"{job.owner}/library/{job.id}.json")
         job.library = library or {}

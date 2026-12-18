@@ -1,5 +1,6 @@
 /* UI language is independent from prompts and media content. English is default. */
 const COPY = {
+  veoStudio: ["Open Veo studio ↗", "Veo スタジオを開く ↗", "打开 Veo 工作台 ↗"],
   modelLifecycle: ['Model status & retirement ↗', 'モデルの状態と廃止予定 ↗', '模型状态与下架 ↗'],
   playbackQuality: ["Playback", "再生画質", "播放画质"],
   smoothQuality: [

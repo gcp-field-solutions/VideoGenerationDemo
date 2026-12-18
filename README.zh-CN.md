@@ -257,3 +257,17 @@ learning_guide.md        Omni 能力与提示词
 2026-12-18 核查：Omni 1.1 Preview 将于 2027-01-28 退役；提示词优化默认改为 `gemini-3.8-flash`。已有部署若覆盖 `PROMPT_ENHANCE_MODEL=gemini-2.5-flash`，需同步迁移该环境变量。自定义模型的发布阶段显示为未知，等待核实。
 
 3.8 的文本优化和结构化后续建议均使用 `thinkingLevel=LOW`，不发送旧 2.5 的 token budget。
+
+## Veo 3.1 工作台（2026-12-18）
+
+顶栏 **Veo 3.1** 进入 `/veo`，接入标准版/Fast GA 与 Lite Preview。独立 predictLongRunning 适配器复用现有 ADC、工作区、GCS、作品库与播放，原 Omni Interactions 保留。
+
+- 文字、首图、首尾帧生成；标准版/Fast 支持 1–3 张素材参考图（8 秒），Lite 不支持素材参考图。JPEG/PNG 图片仅限本工作区上传，每张最多 20 MB。
+- 4/6/8 秒、横竖屏、同步声音、排除描述、seed、1–4 条输出；标准版支持 4K，Fast/Lite 最高 1080p。本 Demo 的 4K 生成使用 8 秒。
+- 从已完成 Veo 任务中选择某一条输出续写 7 秒；多输出任务保留所选索引，原片保留。
+- 任务持久化、提交幂等、刷新/重启恢复原操作；停止等待不取消云端，试听/下载不重新生成。
+- 原作品库可重命名、归档与导出 Veo 作品；后续编辑按钮跳到 Veo 页，避免把 Omni 参数发送给 Veo。新页面沿用英/日/中文设置。
+
+标准版/Fast 为 GA，下架不早于 **2027-05-04**；Lite 为 Preview，未公布下架日。区域 us-central1，需要现有固定配额访问。无需新密钥或新存储桶。
+
+官方参考：[模型系列](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate)、[素材参考图](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references)、[首尾帧](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-first-and-last-frames)、[续写](https://docs.cloud.google.com/gemini/platform/models/video/extend-videos)。产品内 `/veo#guide` 按能力解读。

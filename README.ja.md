@@ -100,3 +100,17 @@ PROJECT_ID=your-gcp-project BUCKET=your-gcs-bucket ./deploy/cloud-run.sh
 2026-12-18 確認：Omni 1.1 Preview の廃止日は 2027-01-28。プロンプト改善の既定値を `gemini-3.8-flash` に更新。既存デプロイで `PROMPT_ENHANCE_MODEL=gemini-2.5-flash` を設定している場合は環境変数も移行してください。未確認のカスタムモデルの公開段階は不明と表示します。
 
 3.8 のテキスト改善と構造化された次の操作提案には `thinkingLevel=LOW` を使用し、旧 2.5 の token budget は送信しません。
+
+## Veo 3.1 スタジオ（2026-12-18）
+
+ナビの **Veo 3.1** から `/veo` を開くと、標準/Fast GA と Lite Preview を利用できます。専用 predictLongRunning アダプターで既存 ADC・ワークスペース・GCS・作品一覧・再生を再利用し、Omni Interactions も維持します。
+
+- テキスト、開始画像、開始/終了フレームから生成。標準/Fast は被写体参照画像 1～3 枚（8 秒）に対応し、Lite は被写体参照に非対応。JPEG/PNG は各 20 MB まで、現在のワークスペースからアップロードします。
+- 4/6/8 秒、縦横比、同期音声、除外指定、seed、1～4 本の出力。標準は 4K、Fast/Lite は 1080p まで。本デモの 4K 生成は 8 秒です。
+- 完成した Veo 動画を 7 秒延長。複数出力の選択インデックスを保持し、元の動画は残ります。
+- タスク永続化、重複送信防止、更新/再起動後も元の処理を復元。待機停止でクラウド生成はキャンセルされず、再生・保存で再生成しません。
+- 既存の作品一覧で名前変更・アーカイブ・書き出しが可能。Veo 作品の次操作は Veo ページを開き、Omni パラメーターの混用を防ぎます。英語・日本語・中国語の既存設定を引き継ぎます。
+
+標準/Fast は GA、廃止は **2027-05-04 以降**。Lite は Preview で廃止日未公表。us-central1 の固定クォータアクセスが必要です。新しい秘密情報やバケットは不要です。
+
+公式資料：[モデル](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate)、[被写体参照](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references)、[開始/終了フレーム](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-first-and-last-frames)、[延長](https://docs.cloud.google.com/gemini/platform/models/video/extend-videos)。製品内ガイドは `/veo#guide`。

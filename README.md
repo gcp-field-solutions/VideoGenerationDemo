@@ -128,3 +128,17 @@ See [learning_guide.md](./learning_guide.md) for the full task matrix.
 Lifecycle update (2026-12-18): Omni 1.1 Preview retires on 2027-01-28. Prompt enhancement now defaults to `gemini-3.8-flash`; deployments overriding `PROMPT_ENHANCE_MODEL=gemini-2.5-flash` must migrate that environment variable too. Custom model launch stage is unknown until verified.
 
 3.8 prompt adapters use `thinkingLevel=LOW` for both text rewrites and structured follow-up suggestions; the 2.5 token budget is not sent to 3.8.
+
+## Veo 3.1 studio (2026-12-18)
+
+Open **Veo 3.1** in the navigation (`/veo`) for Standard/Fast GA and Lite Preview. The separate `predictLongRunning` adapter reuses this deployment's ADC, workspace, GCS, portfolio and playback. Omni's Interactions workflow stays available.
+
+- Text-to-video, first-image and first/last-frame generation; 1–3 asset references on Standard/Fast (8 seconds), unavailable on Lite. JPEG/PNG uploads stay inside the current workspace, up to 20 MB per image.
+- 4/6/8-second shots, landscape/portrait, synchronized sound, negative prompts, seed and 1–4 outputs. Standard supports 4K; Fast/Lite up to 1080p. This demo uses 8 seconds for 4K generation.
+- Extend a selected output from a completed Veo job by 7 seconds; multi-output jobs preserve the chosen clip index. Original versions remain saved.
+- Durable jobs, duplicate-submission protection and recovery of the original operation after refresh/restart. Stop waiting does not cancel cloud generation. Playback and download never regenerate.
+- Saved Veo work can be renamed/archived/exported in the existing portfolio. Its editing action opens the Veo page, preventing Omni parameters being sent to Veo. The new page follows the existing English/Japanese/Chinese language setting.
+
+Standard/Fast are GA with retirement **not before 2027-05-04**; Lite is Preview with no announced retirement date. Region `us-central1`; fixed-quota access must be available. No new secret or storage bucket is required. Native model capability does not guarantee access for every account.
+
+Official references: [model family](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate), [asset references](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references), [first/last frames](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-first-and-last-frames), [extension](https://docs.cloud.google.com/gemini/platform/models/video/extend-videos). The capability guide is built into `/veo#guide`.

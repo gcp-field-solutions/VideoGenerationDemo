@@ -132,7 +132,8 @@ class Job:
             "upscale_max_sec": _upscale_limit(self),
             "output_resolution": self.meta.get("output_resolution"),
             "editable": bool(
-                self.video_uri
+                self.meta.get("provider") != "veo"
+                and self.video_uri
                 and self.duration_sec is not None
                 and self.duration_sec <= _edit_limit(self) + 0.05
             ),
@@ -289,6 +290,8 @@ def _upscale_limit(job: Job) -> float | None:
 
 
 def _job_upscalable(job: Job) -> bool:
+    if job.meta.get("provider") == "veo":
+        return False
     limit = _upscale_limit(job)
     if not job.video_uri or limit is None:
         return False
@@ -406,6 +409,10 @@ async def _submit_and_finalize(job: Job, *, payload: dict[str, Any]) -> None:
 
 
 async def resume_job(job):
+    if job.meta.get("provider") == "veo":
+        from app.veo import refresh
+        await refresh(job)
+        return
     try:
         job.touch(JobStatus.generating, "Restoring status from the original interaction…")
         await _finalize_interaction(job, await omni_client.get_interaction(job.interaction_id))

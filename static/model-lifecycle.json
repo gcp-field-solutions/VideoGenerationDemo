@@ -75,6 +75,60 @@
         "https://docs.cloud.google.com/gemini/platform/models/model-versions"
       ],
       "integrated": false
+    },
+    {
+      "id": "veo-3.1-generate-001",
+      "api": "Gemini platform · predictLongRunning · ADC",
+      "stage": "GA",
+      "status": "active",
+      "retirement_date": "2027-05-04",
+      "retirement_kind": "not_before",
+      "replacement": null,
+      "notes": {
+        "zh-CN": "新增 /veo 独立工作台；复用现有工作区、GCS、播放和导出；按模型限制图像参考与分辨率。",
+        "en": "Integrated in /veo with existing workspace, GCS, playback and export; references and resolution follow model capabilities.",
+        "ja": "/veo に統合。既存ワークスペース・GCS・再生・書き出しを再利用し、参照画像と解像度はモデル仕様に従います。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
+      ],
+      "integrated": true
+    },
+    {
+      "id": "veo-3.1-fast-generate-001",
+      "api": "Gemini platform · predictLongRunning · ADC",
+      "stage": "GA",
+      "status": "active",
+      "retirement_date": "2027-05-04",
+      "retirement_kind": "not_before",
+      "replacement": null,
+      "notes": {
+        "zh-CN": "新增 /veo 独立工作台；复用现有工作区、GCS、播放和导出；按模型限制图像参考与分辨率。",
+        "en": "Integrated in /veo with existing workspace, GCS, playback and export; references and resolution follow model capabilities.",
+        "ja": "/veo に統合。既存ワークスペース・GCS・再生・書き出しを再利用し、参照画像と解像度はモデル仕様に従います。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
+      ],
+      "integrated": true
+    },
+    {
+      "id": "veo-3.1-lite-generate-001",
+      "api": "Gemini platform · predictLongRunning · ADC",
+      "stage": "Preview",
+      "status": "active",
+      "retirement_date": null,
+      "retirement_kind": "unannounced",
+      "replacement": null,
+      "notes": {
+        "zh-CN": "新增 /veo 独立工作台；复用现有工作区、GCS、播放和导出；按模型限制图像参考与分辨率。",
+        "en": "Integrated in /veo with existing workspace, GCS, playback and export; references and resolution follow model capabilities.",
+        "ja": "/veo に統合。既存ワークスペース・GCS・再生・書き出しを再利用し、参照画像と解像度はモデル仕様に従います。"
+      },
+      "sources": [
+        "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
+      ],
+      "integrated": true
     }
   ],
   "updates": [
@@ -92,6 +146,11 @@
       "zh-CN": "修复仍引用已退役 2.5 Flash 的提示词优化默认值。",
       "en": "Replace the retired 2.5 Flash default used for prompt enhancement.",
       "ja": "プロンプト改善の廃止済み 2.5 Flash 既定値を更新。"
+    },
+    {
+      "zh-CN": "新增 Veo 3.1 / Fast GA 与 Lite Preview，独立使用 predictLongRunning，不能当作 Omni Interactions 模型。",
+      "en": "Added Veo 3.1 / Fast GA and Lite Preview through predictLongRunning, separately from Omni Interactions.",
+      "ja": "Veo 3.1 / Fast GA と Lite Preview を predictLongRunning で追加。Omni Interactions とは別経路です。"
     }
   ]
 }
